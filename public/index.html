@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Downloader</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+
+    <main class="container">
+      <header class="hero">
+        <h1>Video Downloader</h1>
+        <p>Download TikTok videos in a few clicks.</p>
+      </header>
+
+      <section class="panel">
+        <form id="analyzeForm" class="input-group">
+          <input
+            id="videoUrl"
+            type="url"
+            placeholder="Paste TikTok link"
+            required
+            autocomplete="off"
+          />
+          <button id="analyzeBtn" type="submit">Analyze</button>
+        </form>
+
+        <p id="message" class="message" aria-live="polite"></p>
+
+        <section id="resultCard" class="result hidden" aria-live="polite">
+          <div class="video-head">
+            <img id="thumb" class="thumb hidden" alt="Video thumbnail" />
+            <div>
+              <h2 id="title">Video</h2>
+              <p id="meta" class="meta"></p>
+            </div>
+          </div>
+
+          <div class="quality-block">
+            <p class="quality-label">Select quality</p>
+            <div class="quality-options">
+              <button type="button" class="quality-btn" data-quality="480">480p</button>
+              <button type="button" class="quality-btn" data-quality="720">720p</button>
+              <button type="button" class="quality-btn" data-quality="1080">1080p</button>
+            </div>
+          </div>
+
+          <div id="loadingRow" class="loading hidden">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Preparing your video...</span>
+          </div>
+
+          <a id="downloadBtn" class="download-btn hidden" href="#">Download</a>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
